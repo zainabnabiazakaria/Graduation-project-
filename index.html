@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Waste-to-Wealth Hub | NiV Graduation Project</title>
+
+    
+    <link rel="stylesheet" href="style.css">
+
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    
+    <link rel="stylesheet"
+        href="https://unpkg.com/leaflet/dist/leaflet.css">
+
+</head>
+
+<body>
+
+
+
+    <div id="loader">
+
+        <div class="spinner"></div>
+
+        <h2>Waste-To-Wealth Hub</h2>
+
+    </div>
+
+    
+
+    <div id="progress-bar"></div>
+
+
+
+    <button id="themeBtn">
+
+        <i class="fa-solid fa-moon"></i>
+
+    </button>
+
+
+    <button id="topBtn">
+
+        <i class="fa-solid fa-arrow-up"></i>
+
+    </button>
+
+    
+
+    <nav>
+
+        <div class="logo">
+
+            <i class="fa-solid fa-recycle"></i>
+
+            Waste2Wealth
+
+        </div>
+
+        <ul>
+
+            <li><a href="#home">Home</a></li>
+
+            <li><a href="#report">Report</a></li>
+
+            <li><a href="#tracker">Tracker</a></li>
+
+            <li><a href="#map">Map</a></li>
+
+            <li><a href="#tips">Tips</a></li>
+
+            <li><a href="#contact">Contact</a></li>
+
+        </ul>
+
+    </nav>
+
+    <!-- Hero -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-text">
+
+            <h1>
+
+                Turn Waste Into Wealth
+
+            </h1>
+
+            <p>
+
+                Report waste, discover nearby recycling centres,
+                monitor environmental impact and build a cleaner
+                Northern Ghana.
+
+            </p>
+
+            <div class="hero-btns">
+
+                <button class="btn">
+
+                    Report Waste
+
+                </button>
+
+                <button class="btn outline">
+
+                    Explore Map
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="hero-image">
+
+            <img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b"
+                alt="Recycle">
+
+        </div>
+
+    </section>
+
+    
+
+    <section class="stats">
+
+        <div class="card">
+
+            <i class="fa-solid fa-trash"></i>
+
+            <h2 id="reports">0</h2>
+
+            <p>Waste Reports</p>
+
+        </div>
+
+        <div class="card">
+
+            <i class="fa-solid fa-tree"></i>
+
+            <h2 id="trees">0</h2>
+
+            <p>Trees Saved</p>
+
+        </div>
+
+        <div class="card">
+
+            <i class="fa-solid fa-recycle"></i>
+
+            <h2 id="recycled">0</h2>
+
+            <p>KG Recycled</p>
+
+        </div>
+
+        <div class="card">
+
+            <i class="fa-solid fa-earth-africa"></i>
+
+            <h2 id="carbon">0</h2>
+
+            <p>Carbon Reduced</p>
+
+        </div>
+
+    </section>
+
+    <!-- Quote -->
+
+    <section class="quote">
+
+        <h2>
+
+            Today's Eco Quote
+
+        </h2>
+
+        <p id="quote">
+
+            Loading inspiration...
+
+        </p>
+
+    </section>
+
+    <!-- Waste Report -->
+
+    <section id="report">
+
+        <h2 class="title">
+
+            Report Waste
+
+        </h2>
+
+        <form id="reportForm">
+
+            <div class="input-box">
+
+                <label>Full Name</label>
+
+                <input type="text"
+                    id="name"
+                    placeholder="Enter your name"
+                    required>
+
+            </div>
+
+            <div class="input-box">
+
+                <label>Phone Number</label>
+
+                <input type="tel"
+                    id="phone"
+                    required>
+
+            </div>
+
+            <div class="input-box">
+
+                <label>Waste Type</label>
+
+                <select id="waste">
+
+                    <option>Plastic</option>
+
+                    <option>Metal</option>
+
+                    <option>Paper</option>
+
+                    <option>Glass</option>
+
+                    <option>Organic</option>
+
+                    <option>E-Waste</option>
+
+                </select>
+
+            </div>
+
+            <div class="input-box">
+
+                <label>Estimated Weight (KG)</label>
+
+                <input type="number"
+                    id="kg">
+
+            </div>
+
+            <div class="input-box">
+
+                <label>Description</label>
+
+                <textarea id="description"></textarea>
+
+            </div>
+
+            <button class="btn">
+
+                Submit Report
+
+            </button>
+
+        </form>
+
+    </section>
+<!-- Weather -->
+
+    <section class="weather">
+
+        <h2 class="title">
+
+            Current Weather
+
+        </h2>
+
+        <div class="weather-card">
+
+            <h3 id="city">
+
+                Detecting Location...
+
+            </h3>
+
+            <h1 id="temp">
+
+                --°C
+
+            </h1>
+
+            <p id="condition">
+
+                Loading...
+
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- Map -->
+
+    <section id="map">
+
+        <h2 class="title">
+
+            Nearby Collection Centres
+
+        </h2>
+
+        <div id="mapContainer"></div>
+
+    </section>
+
+    <!-- Collection Centres -->
+
+    <section>
+
+        <h2 class="title">
+
+            Recycling Centres
+
+        </h2>
+
+        <div class="centres">
+
+            <div class="centre-card">
+                <img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b">
+                <h3>Tamale Central Recycling</h3>
+                <p>Plastic • Paper • Glass</p>
+            </div>
+
+            <div class="centre-card">
+                <img src=https://images.unsplash.com/photo-1517048676732-d65bc937f952>
+                <h3>Sagnarigu Collection Point</h3>
+                <p>Organic Waste</p>
+            </div>
+
+            <div class="centre-card">
+                <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab">
+                <h3>Industrial Recycling Hub</h3>
+                <p>E-Waste • Metal</p>
+            </div>
+
+
+
+    </section>
+
+    <!-- Waste Tracker -->
+
+    <section id="tracker">
+
+        <h2 class="title">
+
+            Waste Diversion Tracker
+
+        </h2>
+
+        <div class="progress">
+
+            <div id="progressFill"></div>
+
+        </div>
+
+        <h3 id="progressText">
+
+            0 KG Diverted
+
+        </h3>
+
+    </section>
+
+    <!-- Eco Tips -->
+
+    <section id="tips">
+
+        <h2 class="title">
+
+            Recycling Tips
+
+        </h2>
+
+        <div class="tips">
+
+            <div class="tip">
+                ♻ Separate plastic from organic waste.
+            </div>
+
+            <div class="tip">
+                🌱 Compost food waste for farming.
+            </div>
+
+            <div class="tip">
+                💧 Clean bottles before recycling.
+            </div>
+
+            <div class="tip">
+                📦 Reuse boxes before throwing them away.
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+
+    <footer id="contact">
+
+        <h2>
+
+            Waste-to-Wealth Hub
+
+        </h2>
+
+        <p>
+
+            Built for the NiV Hub Graduation Project.
+
+        </p>
+
+        <div class="social">
+
+            <i class="fab fa-facebook"></i>
+
+            <i class="fab fa-instagram"></i>
+
+            <i class="fab fa-linkedin"></i>
+
+            <i class="fab fa-github"></i>
+
+        </div>
+
+        <p>
+
+            © 2026 Waste-to-Wealth Hub | Developed by <strong>Zainab Nabia Zakaria</strong>
+
+        </p>
+
+    </footer>
+
+    <!-- Leaflet -->
+
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+    <!-- JavaScript -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
